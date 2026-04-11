@@ -24,7 +24,7 @@
 
 ## docker compose 示例
 
-下面是 `v1.0.3` 的最小可用 `docker-compose.yaml` 示例。保存后可直接执行 `docker compose up -d`。
+下面是 `v1.0.3` 的较完整 `docker-compose.yaml` 示例，包含常用 `healthcheck`，更适合直接拿来做旧站导出与迁移中转。保存后可执行 `docker compose up -d`。
 
 ```yaml
 services:
@@ -73,6 +73,12 @@ services:
       - ./aliyunpan/config:/root/.config/aliyunpan
     expose:
       - "3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/swagger || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
 
   website:
     image: kevinchina/deeplearning:vanblog-website-v1.0.3
@@ -89,12 +95,24 @@ services:
     expose:
       - "3001"
       - "3011"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:3011/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
 
   admin:
     image: kevinchina/deeplearning:vanblog-admin-v1.0.3
     restart: always
     expose:
       - "3002"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3002/admin/ || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
 
   waline:
     image: kevinchina/deeplearning:vanblog-waline-v1.0.3
@@ -116,6 +134,12 @@ services:
     expose:
       - "8360"
       - "8361"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8361/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
 
   mongo:
     image: mongo:8.0.10
@@ -124,6 +148,12 @@ services:
       TZ: Asia/Shanghai
     volumes:
       - ./data/mongo:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' | grep 1 >/dev/null || mongo --quiet --eval 'db.adminCommand(\"ping\").ok' | grep 1 >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
 ```
 
 ## 启动方式

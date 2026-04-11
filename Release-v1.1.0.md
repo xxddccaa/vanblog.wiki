@@ -63,6 +63,22 @@ docker compose -f docker-compose.image.yml up -d
 docker compose -f docker-compose.image.yml -f docker-compose.https.yml up -d
 ```
 
+如果你想固定到某次已发布镜像，而不是使用移动版本别名，可以直接这样部署：
+
+```bash
+export VANBLOG_DOCKER_REPO=kevinchina/deeplearning
+export VANBLOG_RELEASE_SUFFIX=v1.1.0-8beb2b32
+docker compose -f docker-compose.image.yml up -d
+```
+
+这样各服务会解析为类似下面的镜像：
+
+- `kevinchina/deeplearning:vanblog-caddy-v1.1.0-8beb2b32`
+- `kevinchina/deeplearning:vanblog-server-v1.1.0-8beb2b32`
+- `kevinchina/deeplearning:vanblog-website-v1.1.0-8beb2b32`
+- `kevinchina/deeplearning:vanblog-admin-v1.1.0-8beb2b32`
+- `kevinchina/deeplearning:vanblog-waline-v1.1.0-8beb2b32`
+
 查看日志：
 
 ```bash
