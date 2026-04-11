@@ -1,0 +1,26 @@
+# 仓库文档索引
+
+下面是当前 `master` 分支下最值得优先查看的文档。
+
+## 核心入口
+
+- [`README.md`](https://github.com/xxddccaa/vanblog/blob/master/README.md)：项目总览、启动方式、测试与发布入口
+- [`RELEASE.md`](https://github.com/xxddccaa/vanblog/blob/master/RELEASE.md)：镜像发布、tag 规则、回滚与发布命令
+- [`DEPLOY.md`](https://github.com/xxddccaa/vanblog/blob/master/DEPLOY.md)：生产部署说明
+- [`docs/README.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/README.md)：文档站首页
+- [`docs/releases/README.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/README.md)：版本说明索引
+
+## 版本与迁移
+
+- [`docs/releases/v1.0.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.0.3.md)
+- [`docs/releases/v1.1.0.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.1.0.md)
+- [`docs/postgres-redis-migration.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/postgres-redis-migration.md)
+- [`docs/guide/backup.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/guide/backup.md)
+
+## 开发与维护
+
+- [`AGENTS.md`](https://github.com/xxddccaa/vanblog/blob/master/AGENTS.md)
+- [`CLAUDE.md`](https://github.com/xxddccaa/vanblog/blob/master/CLAUDE.md)
+- [`tests/`](https://github.com/xxddccaa/vanblog/tree/master/tests)
+- [`docker-compose.image.yml`](https://github.com/xxddccaa/vanblog/blob/master/docker-compose.image.yml)
+- [`scripts/release-images.sh`](https://github.com/xxddccaa/vanblog/blob/master/scripts/release-images.sh)
