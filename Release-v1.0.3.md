@@ -14,7 +14,9 @@
 2. 访问后台 `/admin/site/setting?tab=backup`
 3. 点击“导出站点 JSON”
 4. 保存导出的 JSON 文件
-5. 再部署 `v1.1.0`，导入这份 JSON
+5. 修改 `docker-compose.yaml`，切换到 `v1.1.0` 或更新版本的 PostgreSQL + Redis 镜像配置
+6. 先执行 `docker compose down --remove-orphans`，把之前旧版部署里残留的服务一起清掉
+7. 再部署 `v1.1.0` 或更新版本，导入这份 JSON
 
 ## 适用场景
 
@@ -180,6 +182,27 @@ http://<服务器IP>:18080/admin
 - 如果你已经有旧版 `./data/mongo` 数据目录，直接挂进去即可
 - 如果旧环境固定使用其他 Mongo 版本，尽量保持一致，不要随意降级数据目录
 - 这版更适合“导出备份并迁移”，不建议作为后续长期架构版本
+
+## 迁移到 v1.1.0 及之后版本时要注意
+
+- 导出 JSON 完成后，如果你已经把 `docker-compose.yaml` 改成 `v1.1.0` 或更新版本的镜像配置，建议先执行：
+
+```bash
+docker compose down --remove-orphans
+```
+
+- 这样可以把旧版 `v1.0.3` 部署遗留的 `mongo`、`waline` 等旧服务一起清掉，避免网络和孤儿容器残留，影响后续新版容器启动
+- `v1.1.0` 及之后版本已经不再依赖 MongoDB；当你确认新版已经正常运行、数据也已成功迁移后，可以删除旧目录：
+
+```bash
+rm -rf ./data/mongo
+```
+
+- 如果你担心误删，也可以先改名备份，例如：
+
+```bash
+mv ./data/mongo ./data/mongo.bak
+```
 
 ## 详细文档
 
