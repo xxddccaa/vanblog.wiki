@@ -2,6 +2,8 @@
 
 这页用来说明 `v1.0.3` 与 `v1.1.0` 两个关键版本的定位、迁移关系与推荐使用方式。
 
+当前仓库后续统一以 `master` 作为默认维护分支，页面中的仓库文档链接也已切换到 `master`。
+
 ## 先看结论
 
 - 如果你还在 **旧版 MongoDB 架构**，先使用 `v1.0.3`
@@ -96,10 +98,10 @@
 
 更详细的版本说明在仓库文档中：
 
-- [`docs/releases/v1.0.3.md`](https://github.com/xxddccaa/vanblog/blob/main/docs/releases/v1.0.3.md)
-- [`docs/releases/v1.1.0.md`](https://github.com/xxddccaa/vanblog/blob/main/docs/releases/v1.1.0.md)
-- [`RELEASE.md`](https://github.com/xxddccaa/vanblog/blob/main/RELEASE.md)
-- [`DEPLOY.md`](https://github.com/xxddccaa/vanblog/blob/main/DEPLOY.md)
+- [`docs/releases/v1.0.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.0.3.md)
+- [`docs/releases/v1.1.0.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.1.0.md)
+- [`RELEASE.md`](https://github.com/xxddccaa/vanblog/blob/master/RELEASE.md)
+- [`DEPLOY.md`](https://github.com/xxddccaa/vanblog/blob/master/DEPLOY.md)
 
 ## 一句话总结
 
