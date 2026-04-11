@@ -9,29 +9,32 @@
 - [仓库文档索引](Docs-Index)
 - [v1.0.3 发布说明](Release-v1.0.3)
 - [v1.1.0 发布说明](Release-v1.1.0)
+- [v1.2.1 发布说明](Release-v1.2.1)
 - [GitHub 仓库](https://github.com/xxddccaa/vanblog)
 
 ## 先看结论
 
 - 如果你还在 **旧版 MongoDB 架构**，先使用 `v1.0.3`
 - 在旧系统后台导出站点 JSON
-- 再部署 `v1.1.0`
-- 在新系统里导入 JSON 完成迁移
+- 再部署 `v1.1.0` 完成 PostgreSQL + Redis 迁移
+- 如果你要继续优化 Cloudflare 缓存命中率和公开页稳定性，优先升级到 `v1.2.1`
 
 标准迁移路径：
 
-`v1.0.3 -> 导出 JSON -> v1.1.0 -> 导入 JSON`
+`v1.0.3 -> 导出 JSON -> v1.1.0 -> 导入 JSON -> v1.2.1`
 
 ## 版本定位
 
 - `v1.0.3`：旧版 MongoDB 架构下的稳定导出桥接版本
 - `v1.1.0`：PostgreSQL + Redis 新架构版本
+- `v1.2.1`：Cloudflare 缓存优先优化与稳定归档路由版本
 
 ## 推荐阅读顺序
 
 1. 先看 [v1.0.3 发布说明](Release-v1.0.3)
 2. 再看 [v1.1.0 发布说明](Release-v1.1.0)
-3. 最后结合 [仓库文档索引](Docs-Index) 中的 `RELEASE.md` 与 `DEPLOY.md`
+3. 再看 [v1.2.1 发布说明](Release-v1.2.1)
+4. 最后结合 [仓库文档索引](Docs-Index) 中的 `RELEASE.md` 与 `DEPLOY.md`
 
 ## 仓库内完整文档
 
