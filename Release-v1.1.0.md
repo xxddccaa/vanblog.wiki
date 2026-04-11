@@ -18,6 +18,63 @@
 4. 检查文章、页面、分类、标签、动态、友链、关于页等内容
 5. 确认前台访问与后台登录正常
 
+## docker compose 文件
+
+`v1.1.0` 推荐直接使用仓库现成文件，而不是手写一整份 compose：
+
+- [`docker-compose.image.yml`](https://github.com/xxddccaa/vanblog/blob/master/docker-compose.image.yml)
+- [`docker-compose.https.yml`](https://github.com/xxddccaa/vanblog/blob/master/docker-compose.https.yml)（按需叠加）
+- [`.env.release.example`](https://github.com/xxddccaa/vanblog/blob/master/.env.release.example)
+
+## 启动方式
+
+先准备环境变量：
+
+```bash
+cp .env.release.example .env
+```
+
+然后按需修改 `.env` 里的：
+
+- 端口
+- 数据目录
+- 数据库密码
+- Redis 密码
+- 邮箱和域名
+- `VANBLOG_RELEASE_SUFFIX`
+
+如果你要固定某次发布，建议使用不可变 tag，例如：
+
+```bash
+export VANBLOG_DOCKER_REPO=kevinchina/deeplearning
+export VANBLOG_RELEASE_SUFFIX=v1.1.0-<image-id>
+```
+
+然后启动：
+
+```bash
+docker compose -f docker-compose.image.yml pull
+docker compose -f docker-compose.image.yml up -d
+```
+
+如果你还要叠加 HTTPS 配置：
+
+```bash
+docker compose -f docker-compose.image.yml -f docker-compose.https.yml up -d
+```
+
+查看日志：
+
+```bash
+docker compose logs -f caddy server website admin postgres redis waline
+```
+
+初始化入口：
+
+```text
+http://<你的域名或IP>/admin/init
+```
+
 ## 迁移原则
 
 推荐标准路径：

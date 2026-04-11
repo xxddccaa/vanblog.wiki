@@ -22,6 +22,135 @@
 - 你需要一个可正常导出备份的旧版镜像
 - 你准备后续迁移到 PostgreSQL + Redis 新架构
 
+## docker compose 示例
+
+下面是 `v1.0.3` 的最小可用 `docker-compose.yaml` 示例。保存后可直接执行 `docker compose up -d`。
+
+```yaml
+services:
+  caddy:
+    image: kevinchina/deeplearning:vanblog-caddy-v1.0.3
+    restart: always
+    depends_on:
+      server:
+        condition: service_healthy
+      website:
+        condition: service_healthy
+      admin:
+        condition: service_healthy
+      waline:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      EMAIL: your-email@example.com
+    volumes:
+      - ./log:/var/log
+      - ./caddy/config:/root/.config/caddy
+      - ./caddy/data:/root/.local/share/caddy
+    ports:
+      - "18080:80"
+      - "18443:443"
+
+  server:
+    image: kevinchina/deeplearning:vanblog-server-v1.0.3
+    restart: always
+    init: true
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      VAN_BLOG_DATABASE_URL: mongodb://mongo:27017/vanBlog?authSource=admin
+      VAN_BLOG_WALINE_DB: waline
+      VANBLOG_CADDY_API_URL: http://caddy:2019
+      VANBLOG_WEBSITE_CONTROL_URL: http://website:3011
+      VANBLOG_WALINE_CONTROL_URL: http://waline:8361
+      VANBLOG_WEBSITE_ISR_BASE: http://website:3001/api/revalidate?path=
+    volumes:
+      - ./data/static:/app/static
+      - ./log:/var/log
+      - ./aliyunpan/config:/root/.config/aliyunpan
+    expose:
+      - "3000"
+
+  website:
+    image: kevinchina/deeplearning:vanblog-website-v1.0.3
+    restart: always
+    init: true
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      PORT: 3001
+      WEBSITE_CONTROL_PORT: 3011
+      VAN_BLOG_SERVER_URL: http://server:3000
+      VAN_BLOG_REVALIDATE: "false"
+      VAN_BLOG_ALLOW_DOMAINS: pic.mereith.com
+    expose:
+      - "3001"
+      - "3011"
+
+  admin:
+    image: kevinchina/deeplearning:vanblog-admin-v1.0.3
+    restart: always
+    expose:
+      - "3002"
+
+  waline:
+    image: kevinchina/deeplearning:vanblog-waline-v1.0.3
+    restart: always
+    init: true
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      PORT: 8360
+      WALINE_CONTROL_PORT: 8361
+      MONGO_HOST: mongo
+      MONGO_PORT: 27017
+      MONGO_DB: waline
+      MONGO_AUTHSOURCE: admin
+      JWT_TOKEN: vanblog-change-me
+    expose:
+      - "8360"
+      - "8361"
+
+  mongo:
+    image: mongo:8.0.10
+    restart: always
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data/mongo:/data/db
+```
+
+## 启动方式
+
+```bash
+docker compose up -d
+docker compose logs -f caddy server website admin waline mongo
+```
+
+访问后台：
+
+```text
+http://<服务器IP>:18080/admin
+```
+
+导出入口：
+
+```text
+/admin/site/setting?tab=backup
+```
+
+## 使用说明
+
+- 如果你已经有旧版 `./data/mongo` 数据目录，直接挂进去即可
+- 如果旧环境固定使用其他 Mongo 版本，尽量保持一致，不要随意降级数据目录
+- 这版更适合“导出备份并迁移”，不建议作为后续长期架构版本
+
 ## 详细文档
 
 - [仓库内 `docs/releases/v1.0.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.0.3.md)
