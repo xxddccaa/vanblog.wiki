@@ -15,6 +15,7 @@
 - [`docs/releases/v1.0.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.0.3.md)
 - [`docs/releases/v1.1.0.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.1.0.md)
 - [`docs/releases/v1.2.1.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.2.1.md)
+- [`docs/releases/v1.3.2.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.3.2.md)
 - [`docs/postgres-redis-migration.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/postgres-redis-migration.md)
 - [`docs/guide/backup.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/guide/backup.md)
 
