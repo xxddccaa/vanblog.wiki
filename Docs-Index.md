@@ -12,6 +12,14 @@
 
 ## 版本与迁移
 
+- [`docs/releases/v1.5.7.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.7.md)
+- [`docs/releases/v1.5.6.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.6.md)
+- [`docs/releases/v1.5.5.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.5.md)
+- [`docs/releases/v1.5.4.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.4.md)
+- [`docs/releases/v1.5.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.3.md)
+- [`docs/releases/v1.5.2.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.2.md)
+- [`docs/releases/v1.5.1.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.1.md)
+- [`docs/releases/v1.5.0.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.5.0.md)
 - [`docs/releases/v1.0.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.0.3.md)
 - [`docs/releases/v1.1.0.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.1.0.md)
 - [`docs/releases/v1.2.1.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.2.1.md)
