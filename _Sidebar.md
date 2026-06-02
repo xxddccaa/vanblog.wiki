@@ -2,6 +2,7 @@
 
 - [首页](Home)
 - [仓库文档索引](Docs-Index)
+  - [Release v1.6.4](Release-v1.6.4)
 - [v1.6.3 发布说明](Release-v1.6.3)
 - [v1.6.2 发布说明](Release-v1.6.2)
 - [v1.5.7 发布说明](Release-v1.5.7)
