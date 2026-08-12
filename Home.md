@@ -7,6 +7,7 @@
 ## 快速入口
 
 - [仓库文档索引](Docs-Index)
+- [单镜像 all-in-one 部署指南](Deploy-All-In-One)
 - [v1.7.4 发布说明](Release-v1.7.4)
 - [v1.7.3 发布说明](Release-v1.7.3)
 - [v1.7.2 发布说明](Release-v1.7.2)
