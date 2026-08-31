@@ -8,6 +8,7 @@
 
 - [仓库文档索引](Docs-Index)
 - [单镜像 all-in-one 部署指南](Deploy-All-In-One)
+- [v1.8.4 发布说明](Release-v1.8.4)
 - [v1.8.2 发布说明](Release-v1.8.2)
 - [v1.7.4 发布说明](Release-v1.7.4)
 - [v1.7.3 发布说明](Release-v1.7.3)
@@ -59,6 +60,7 @@
 
 ## 版本定位
 
+- `v1.8.4`：Vanblog Plain 经典主题、暗色预览文字与首页卡片留白修复版本
 - `v1.8.2`：首页 Markdown 列表预览缩进与表格内容宽度居中补丁版本
 - `v1.0.3`：旧版 MongoDB 架构下的稳定导出桥接版本
 - `v1.1.0`：PostgreSQL + Redis 新架构版本
