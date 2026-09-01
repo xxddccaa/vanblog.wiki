@@ -12,6 +12,7 @@
 
 ## 版本与迁移
 
+- [`docs/releases/v1.8.5.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.8.5.md)
 - [`docs/releases/v1.8.2.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.8.2.md)
 - [`docs/releases/v1.7.4.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.7.4.md)
 - [`docs/releases/v1.7.3.md`](https://github.com/xxddccaa/vanblog/blob/master/docs/releases/v1.7.3.md)

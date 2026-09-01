@@ -3,6 +3,7 @@
 - [首页](Home)
 - [仓库文档索引](Docs-Index)
 - [单镜像部署指南](Deploy-All-In-One)
+- [v1.8.5 发布说明](Release-v1.8.5)
 - [v1.8.4 发布说明](Release-v1.8.4)
 - [v1.8.2 发布说明](Release-v1.8.2)
   - [Release v1.7.0](Release-v1.7.0)
