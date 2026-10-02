@@ -8,6 +8,7 @@
 
 - [仓库文档索引](Docs-Index)
 - [单镜像 all-in-one 部署指南](Deploy-All-In-One)
+- [v1.8.8 发布说明](Release-v1.8.8)
 - [v1.8.7 发布说明](Release-v1.8.7)
 - [v1.8.5 发布说明](Release-v1.8.5)
 - [v1.8.4 发布说明](Release-v1.8.4)
